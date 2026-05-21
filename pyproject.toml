@@ -1,0 +1,27 @@
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".venv_paddleocr", "__pycache__"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors (E302 = 2 blank lines between top-level funcs)
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes (F401 = unused imports)
+    "I",   # isort (import ordering / grouping)
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "SIM", # flake8-simplify
+]
+ignore = [
+    "E501",  # line too long — formatter handles it
+    "B008",  # function call in default arg (common in Gradio)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
